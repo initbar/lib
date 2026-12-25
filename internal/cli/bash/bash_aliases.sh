@@ -1,12 +1,6 @@
 # ~/.bash_aliases
 
 {
-  [ -n "$(which kubectl)" ] && {
-    alias k='kubectl'
-    alias kctx='kubectx'
-    alias kns='kubens'
-    source <(kubectl completion zsh)
-  }
   alias ..='cd ..'
   alias bat='batcat --force-colorization --theme ansi'
   alias cal='ncal -M'

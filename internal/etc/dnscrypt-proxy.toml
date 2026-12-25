@@ -1,13 +1,10 @@
-listen_addresses = ['127.0.0.1:53']
+listen_addresses = ['127.0.0.53:53']
 
 #
 # Resolvers
 #
 
-server_names = [
-  'cloudflare',
-  # 'NextDNS-ea1a22'
-]
+server_names = ['NextDNS-ea1a22']
 
 #
 # Caching

@@ -8,122 +8,19 @@
     sudo apt clean
   }
 
-  function thumbnail() {
-    local filepath="$(basename "$1")"  # $filename + $extension
-    local filename="${filepath%.*}"
-    local extension="${filepath##*.}"
-
-    {
-      # Generate thumbnail seed
-      local seed=$(openssl rand $RANDOM | md5sum | awk '{print $1}')
-
-      # Get total video duration in seconds
-      local duration=$(ffprobe -i "$filepath" -show_entries format=duration -v quiet -of csv="p=0")
-
-      # Generate 20 snapshots
-      ffmpeg -i "$filepath" -vf fps="20/${duration}" -vcodec png ${seed}-%002d.png &> /dev/null
-
-      # Collage snapshots
-      montage -geometry +4+4 ${seed}-*.png "$filename.png" &> /dev/null
-
-      # Compress collage
-      mogrify -quality '60%' "$filename.png"
-    } && rm ${seed}-*.png
-  }
-
-  function encrypt() {
-    openssl enc \
-      -aes-256-cbc \
-      -salt \
-      -pbkdf2 \
-      -iter 1000000 \
-      -a \
-      -in "$1"
-  }
-
-  function decrypt() {
-    openssl enc \
-      -d \
-      -aes-256-cbc \
-      -pbkdf2 \
-      -iter 1000000 \
-      -a \
-      -in "$1"
-  }
-}
-
-{
-  function __vpn_check() {
-    [ -n "$(docker network ls | grep wireguard)" ] || {
-      docker network create wireguard
-    }
-
-    [ -n "$(docker ps | grep vpn)" ] || {
-      # __vpn_openvpn
-      __vpn_wireguard
-    }
-  }
-
-  function __vpn_wireguard() {
-    docker run \
-      --cap-add=NET_ADMIN \
-      --cap-add=SYS_MODULE \
-      --detach \
-      --device /dev/net/tun \
-      --env PGID="$(id -g)" \
-      --env PUID="$(id -u)" \
-      --name vpn \
-      --publish="127.0.0.1:${RANDOM}:46882/udp" \
-      --publish="127.0.0.1:${RANDOM}:50052/udp" \
-      --publish="127.0.0.1:${RANDOM}:51413/tcp" \
-      --publish="127.0.0.1:${RANDOM}:51413/udp" \
-      --publish="127.0.0.1:${RANDOM}:9091" \
-      --rm \
-      --sysctl net.ipv4.conf.all.src_valid_mark=1 \
-      --volume "$HOME/.vpn:/config" \
-      linuxserver/wireguard
-  }
-
   function __docker() {
-    __vpn_check && {
-      docker run \
+    docker run \
         --interactive \
-        --network "container:vpn" \
         --rm \
         --tty \
         --user "$(id -u):$(id -u)" \
         --volume "$(readlink -f ${PWD}):/sandbox" \
         --workdir /sandbox \
         "$@"
-    }
   }
 
   function dsh() {
     __docker initbar/lib:latest "$@"
-  }
-
-  function et-fix-mp3() {
-    for i in *.mp3 ; do
-      echo "Processing: $i"
-      title="$(echo $i | cut -d'-' -f2 | awk '{$1=$1};1' | sed 's/.mp3$//')"
-      band="$(echo $i | cut -d'-' -f1 | awk '{$1=$1};1')"
-      echo " Parsed title: ${title}"
-      echo " Parsed band:  ${band}"
-
-      eyeD3 --title "${title}" --album-artist "${band}" "$i"
-    done
-  }
-
-  function pdfmerge() {
-    dsh \
-      gs \
-        -dAutoRotatePages=/None \
-        -dBATCH \
-        -dNOPAUSE \
-        -q \
-        -sDEVICE=pdfwrite \
-        -sOutputFile=_merged.pdf \
-        "$@"
   }
 
   function tcli() {
