@@ -16,6 +16,7 @@ internal/cli/claude/projects/
 internal/cli/claude/rm-guard/
 internal/cli/claude/session-env/
 internal/cli/claude/sessions/
+internal/cli/claude/shell-snapshots/
 internal/cli/claude/skills/synced/
 internal/cli/claude/state/
 internal/cli/claude/telemetry/
