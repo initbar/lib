@@ -1,6 +1,7 @@
 !external/*/*.gz
 external/
 internal/cli/claude/.credentials.json
+internal/cli/claude/.last-cleanup
 internal/cli/claude/.last-update-result.json
 internal/cli/claude/backups/
 internal/cli/claude/cache/
