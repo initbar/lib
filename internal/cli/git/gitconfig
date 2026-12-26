@@ -6,7 +6,7 @@
 interactive = auto
 ui = auto
 
-[color "branch"] 
+[color "branch"]
 current = yellow reverse
 local = yellow
 remote = magenta
@@ -28,6 +28,7 @@ untracked = red reverse
 
 [core]
 editor = nano
+pager = cat
 
 [filter "lfs"]
 clean = git-lfs clean -- %f
