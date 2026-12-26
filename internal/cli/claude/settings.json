@@ -1,23 +1,27 @@
 {
-  "model": "claude-sonnet-5-6",
-  "extraKnownMarketplaces": {
-    "i-have-adhd": {
-      "source": {
-        "source": "github",
-        "repo": "ayghri/i-have-adhd"
-      }
-    }
-  },
-  "modelSettings": {
-    "claude-sonnet-5-6": {
-      "effortLevel": "high"
+    "enabledPlugins": {},
+    "extraKnownMarketplaces": {
+        "i-have-adhd": {
+            "source": {
+                "repo": "ayghri/i-have-adhd",
+                "source": "github"
+            }
+        }
     },
-    "claude-opus-5-6": {
-      "effortLevel": "high"
-    }
-  },
-  "theme": "light",
-  "enabledPlugins": {
-    "i-have-adhd@i-have-adhd": true
-  }
+    "model": "claude-sonnet-5-6",
+    "modelSettings": {
+        "claude-opus-5-6": {
+            "effortLevel": "high"
+        },
+        "claude-sonnet-5-6": {
+            "effortLevel": "high"
+        }
+    },
+    "permissions": {
+        "additionalDirectories": [
+            "~/.lib",
+            "~/projects"
+        ]
+    },
+    "theme": "light"
 }
