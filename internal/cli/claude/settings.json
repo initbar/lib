@@ -1,12 +1,23 @@
 {
-    "model": "claude-sonnet-5-6",
-    "modelSettings": {
-        "claude-sonnet-5-6": {
-            "effortLevel": "high"
-        },
-        "claude-opus-5-6": {
-            "effortLevel": "high"
-        }
+  "model": "claude-sonnet-5-6",
+  "extraKnownMarketplaces": {
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-sonnet-5-6": {
+      "effortLevel": "high"
     },
-    "theme": "light",
+    "claude-opus-5-6": {
+      "effortLevel": "high"
+    }
+  },
+  "theme": "light",
+  "enabledPlugins": {
+    "i-have-adhd@i-have-adhd": true
+  }
 }
