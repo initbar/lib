@@ -24,6 +24,7 @@
     export ZSH="${_ZSH_OH_MY_ZSH}"
     export ZSH_THEME=gentoo
 
+    export PATH="${HOME}/.local/bin:${PATH}"
     export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:${PATH}"
     export MANPATH="/opt/homebrew/opt/coreutils/libexec/gnuman:${MANPATH}"
 
