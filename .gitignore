@@ -10,6 +10,7 @@ internal/cli/claude/history.jsonl
 internal/cli/claude/plans/
 internal/cli/claude/plugins/
 internal/cli/claude/projects/
+internal/cli/claude/rm-guard/
 internal/cli/claude/sessions/
 internal/cli/claude/skills/synced/
 internal/cli/claude/state/
