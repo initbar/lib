@@ -69,6 +69,13 @@
     export LS_COLORS="${LS_COLORS}:di=1;91:"
     export TERM="xterm-256color"
 
+    # Claude CLI
+    export CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1
+    export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+    export DISABLE_ERROR_REPORTING=1
+    export DISABLE_FEEDBACK_COMMAND=1
+    export DISABLE_TELEMETRY=1
+
     # Git
     export EDITOR=nano
     export GIT_LFS_SKIP_SMUDGE=1
